@@ -51,6 +51,23 @@ ld test.o -o test -dynamic-linker /lib64/ld-linux-x86-64.so.2 -lc
 
 This dynamically links test.o with libc.links dynamically links test.o with libc.
 
+### Linking on MacOs
+On MacOs it seems every executable must be linked with libSystem so the following command is needed.
+```zsh
+ld input.o -o output -lSystem -syslibroot $(xcrun --show-sdk-path)
+```
+
+- `-lSystem` tells the linker to link with libSystem
+- `-syslibroot $(xcrun --show-sdk-path)` tells the linker to search the sdk-path for libSystem
+
+> [!NOTE]  
+> I am not sure that this is required, but this is the only thing I could get to work.
+> If all else fails you can run
+> ```zsh
+> clang test.o -o test
+>```
+
+
 ## Hello World Linux
 ### Freestanding
 ```asm
@@ -107,7 +124,28 @@ _start:
 section .data
     hello: db "Hello World!" ; use null terminated strings
 ```
+## Hello World MacOs
+```asm
+; Syscall numbers are not stable on MacOs
+; It seems all MacOs programs must be linked with libSystem
+; MacOs symbols are prefixed with an underscore
+; Relative addressing must be used for macho64
+; MacOs uses the System V abi
 
+global _main
+extern _exit
+extern _puts
+
+_main:
+    lea rdi, [rel hello]
+    call _puts
+
+    xor edi, edi 
+    call _exit
+
+section .data 
+    hello: db "Hello, World!" ; Double quoted strings are null terminated
+```
 
 
 
