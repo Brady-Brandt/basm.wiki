@@ -133,15 +133,24 @@ section .data
 ; MacOs uses the System V abi
 
 global _main
-extern _exit
 extern _puts
 
 _main:
+    ; MacOs requires 16 byte stack alignment for function calls
+    ; Since _main is called by the dynamic loader
+    ; The return address will get pushed on to the stack messing up the alignment
+    ; I didn't have a problem using puts with no alignment
+    ; However printf segfaults if this alignment is not met
+    sub rsp, 8
+
     lea rdi, [rel hello]
     call _puts
+    add rsp, 8
 
-    xor edi, edi 
-    call _exit
+    ; exit 0
+    ; return value of function goes in rax
+    xor eax, eax
+    ret 
 
 section .data 
     hello: db "Hello, World!" ; Double quoted strings are null terminated
