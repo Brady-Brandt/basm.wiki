@@ -15,3 +15,4 @@ What started as a tool to support another project quickly grew into a standalone
 If you're new to the assembler, begin here:
 
 - [Getting Started](Getting-Started)
+- [Assembler Syntax](https://github.com/Brady-Brandt/basm/wiki/Assembler-Syntax)
