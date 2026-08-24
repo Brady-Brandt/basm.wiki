@@ -24,7 +24,7 @@ bin/basm -f (elf | win | macho) input.asm -o output.o
   - `elf` — ELF object format (Linux / Unix-like systems)
   - `win` — Windows COFF object format
   - `macho` — Mach-O object format (macOS)
-- `-o` flag is optional and is used to specify output file name
+- `-o` flag is optional and is used to specify output file name (a.out is the default)
 
 ### Example
 ```sh
@@ -49,7 +49,7 @@ If your assembly does depend on shared objects, then a dynamic loader is needed.
 ld test.o -o test -dynamic-linker /lib64/ld-linux-x86-64.so.2 -lc
 ```
 
-This dynamically links test.o with libc.links dynamically links test.o with libc.
+This dynamically links test.o with libc.
 
 ### Linking on MacOs
 On MacOs it seems every executable must be linked with libSystem so the following command is needed.
