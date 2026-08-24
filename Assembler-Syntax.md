@@ -72,6 +72,25 @@ A symbol is defined by using a valid symbol name followed by a colon and new lin
 my_symbol:
 ```
 
+### Expressions
+Basm can evaluate some basic 64 bit signed expressions. Expressions are valid anywhere a normal integer would be allowed.
+
+The operators are listed below in order of decreasing precedence.
+1. Unary `+`, `-`, `~` (`+` has no practical effect, `-` is negative sign, and `~` is 64 bit 1's complement)
+2. `*`, `/`, `%` which are 64 bit signed multiply, divide, and mod respectively
+3. `+`, `-` binary add and subtract
+4. `<<`, `>>` Logical Shift Left and **LOGICAL** Shift Right
+5. `&` bitwise and
+6. `|` bitwise or
+7. `^` bitwise xor
+
+Parenthesis can also be used to increase precedence of a certain sub expression.
+
+Basm will fold this expression into the decimal value 135.
+```
+mov eax, 5*5 + 150 - 10 * (5 - 1)
+```
+
 ### Extern Keyword
 Tells the assembler that the symbol is defined outside the current translation unit
 ```asm
